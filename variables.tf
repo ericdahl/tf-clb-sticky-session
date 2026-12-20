@@ -1,4 +1,4 @@
-variable "name"  {
+variable "name" {
   default = "tf-clb-sticky-session"
 }
 

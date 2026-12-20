@@ -3,17 +3,17 @@ provider "aws" {
 }
 
 resource "aws_ecs_cluster" "default" {
-  name = "${var.cluster_name}"
+  name = var.cluster_name
 
   tags = {
-    ClusterName = "${var.cluster_name}"
+    ClusterName = var.cluster_name
   }
 }
 
 data "aws_ami" "ecs" {
   most_recent = true
 
-  owners = [ "591542846629" ]
+  owners = ["591542846629"]
 
   filter {
     name   = "name"
@@ -21,10 +21,3 @@ data "aws_ami" "ecs" {
   }
 }
 
-data "template_file" "cloud_init" {
-  template = "${file("${path.module}/templates/cloud-init.yml")}"
-
-  vars {
-    cluster_name = "${var.cluster_name}"
-  }
-}

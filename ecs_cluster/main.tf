@@ -10,14 +10,7 @@ resource "aws_ecs_cluster" "default" {
   }
 }
 
-data "aws_ami" "ecs" {
-  most_recent = true
-
-  owners = ["591542846629"]
-
-  filter {
-    name   = "name"
-    values = ["*amazon-ecs-optimized*"]
-  }
+data "aws_ssm_parameter" "ecs" {
+  name = "/aws/service/ecs/optimized-ami/amazon-linux-2023/recommended/image_id"
 }
 
